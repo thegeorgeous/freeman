@@ -1,0 +1,12 @@
+meta {
+  name: Orders
+  seq: 2
+}
+vars:pre-request {
+  @description('Order product')
+  product: coffee beans
+  orderId: 1
+}
+headers {
+  X-Override: folder
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Get order
+  seq: 2
+}
+get {
+  url: {{baseUrl}}/orders/:orderId
+  auth: inherit
+}
+params:path {
+  orderId: 1
+}
+params:query {
+  include: details
+  ~off: {{missing}}
+}

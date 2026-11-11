@@ -1,0 +1,18 @@
+meta {
+  name: Create order
+  seq: 1
+}
+post {
+  url: {{baseUrl}}/orders
+  auth: inherit
+}
+headers {
+  X-Override: request
+  ~X-Collection: disabled
+}
+body:json {
+  {
+    "product": "{{product}}",
+    "quantity": "{{quantity}}"
+  }
+}

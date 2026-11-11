@@ -1,0 +1,15 @@
+meta {
+  name: List orders
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/orders
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}

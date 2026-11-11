@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Sample Bruno Collection",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    "*.log"
+  ]
+}

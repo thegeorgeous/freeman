@@ -1,0 +1,23 @@
+meta {
+  name: Inherited import
+}
+auth {
+  mode: bearer
+}
+auth:bearer {
+  token: {{token}}
+}
+vars:pre-request {
+  baseUrl: http://127.0.0.1:3001
+  token: demo-token
+  @number
+  quantity: 2
+  ~ignored: {{missing}}
+}
+headers {
+  X-Collection: inherited
+  X-Override: collection
+}
+docs {
+  Imported collection documentation.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Create order
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "product": "coffee beans",
+    "quantity": 2
+  }
+}
+
+script:post-response {
+  test('Expected status', () => { expect(res.getStatus()).to.equal(201); });
+  bru.setVar('orderId', res.getBody().id);
+}

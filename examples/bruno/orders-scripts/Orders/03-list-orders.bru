@@ -1,0 +1,20 @@
+meta {
+  name: List orders
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/orders
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  test('Expected status', () => { expect(res.getStatus()).to.equal(200); });
+  bru.setVar('orderId', res.getBody()[0].id);
+}

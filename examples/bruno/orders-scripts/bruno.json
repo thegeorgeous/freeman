@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Orders demo \u2014 script migration (Bruno)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

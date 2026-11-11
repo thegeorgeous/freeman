@@ -1,0 +1,20 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  test('Expected status', () => { expect(res.getStatus()).to.equal(200); });
+  bru.setVar('token', res.getBody().access_token);
+}

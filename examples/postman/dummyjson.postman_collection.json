@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "DummyJSON — Public API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Runnable examples for https://dummyjson.com. No API key, scripts, or local server required. Product creation is simulated and is not persisted: do not chain a returned created ID into Get product. See https://dummyjson.com/docs/products."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://dummyjson.com"
+    },
+    {
+      "key": "productId",
+      "value": 1
+    },
+    {
+      "key": "limit",
+      "value": 5
+    },
+    {
+      "key": "skip",
+      "value": 0
+    },
+    {
+      "key": "search",
+      "value": "phone"
+    },
+    {
+      "key": "userId",
+      "value": 1
+    }
+  ],
+  "item": [
+    {
+      "id": "dummy-test",
+      "name": "Service health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/test",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "id": "dummy-products",
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?limit={{limit}}&skip={{skip}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "id": "dummy-product",
+          "name": "Get product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "id": "dummy-search",
+          "name": "Search products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/search?q={{search}}&limit={{limit}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "id": "dummy-categories",
+          "name": "List product categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/category-list",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "id": "dummy-add-product",
+          "name": "Simulate adding a product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/products/add",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Freeman sample product\",\n  \"price\": 12.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and todos",
+      "item": [
+        {
+          "id": "dummy-user",
+          "name": "Get user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/{{userId}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "id": "dummy-todos",
+          "name": "List todos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/todos?limit={{limit}}&skip={{skip}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

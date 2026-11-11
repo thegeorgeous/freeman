@@ -1,0 +1,25 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://{{base_url}}/login
+  body: json
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body {
+  json
+  {
+    "user": "{{username}}"
+  }
+}
+
+script:pre-request {
+  console.log('before request')
+}

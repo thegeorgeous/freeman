@@ -1,0 +1,26 @@
+{
+  "info": {"name": "Orders demo", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:3001"}],
+  "item": [
+    {"id": "login", "name": "Login", "request": {"method": "POST", "url": "{{baseUrl}}/login", "auth": {"type": "noauth"}}},
+    {"id": "create", "name": "Create order", "request": {"method": "POST", "url": "{{baseUrl}}/orders", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]}, "header": [{"key": "Content-Type", "value": "application/json", "description": "Preserve this annotation"}], "body": {"mode": "raw", "raw": "{\"product\":\"demo\"}"}}},
+    {"id": "list", "name": "List orders", "request": {"method": "GET", "url": "{{baseUrl}}/orders", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]}}},
+    {"id": "get", "name": "Get order", "request": {"method": "GET", "url": "{{baseUrl}}/orders/{{orderId}}", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]}, "vendor": {"preserve": true}}}
+  ],
+  "x-freeman": {
+    "version": 1,
+    "workflows": [
+      {"id": "create-flow", "name": "Create and retrieve order", "steps": [
+        {"id": "login-create", "requestId": "login", "bindings": [], "checks": [{"id": "c1", "source": "status", "operator": "equals", "expected": 200}]},
+        {"id": "create-step", "requestId": "create", "bindings": [{"id": "b1", "name": "token", "stepId": "login-create", "source": "body", "selector": "/access_token"}], "checks": [{"id": "c2", "source": "status", "operator": "equals", "expected": 201}]},
+        {"id": "get-created", "requestId": "get", "bindings": [{"id": "b2", "name": "token", "stepId": "login-create", "source": "body", "selector": "/access_token"}, {"id": "b3", "name": "orderId", "stepId": "create-step", "source": "body", "selector": "/id"}], "checks": [{"id": "c3", "source": "body", "selector": "/id", "operator": "equals", "expected": "{{orderId}}"}]}
+      ]},
+      {"id": "existing-flow", "name": "Retrieve existing order", "steps": [
+        {"id": "login-existing", "requestId": "login", "bindings": [], "checks": []},
+        {"id": "list-step", "requestId": "list", "bindings": [{"id": "b4", "name": "token", "stepId": "login-existing", "source": "body", "selector": "/access_token"}], "checks": []},
+        {"id": "get-existing", "requestId": "get", "bindings": [{"id": "b5", "name": "token", "stepId": "login-existing", "source": "body", "selector": "/access_token"}, {"id": "b6", "name": "orderId", "stepId": "list-step", "source": "body", "selector": "/0/id"}], "checks": [{"id": "c4", "source": "body", "selector": "/id", "operator": "equals", "expected": "{{orderId}}"}]}
+      ]}
+    ],
+    "futureMetadata": {"preserve": true}
+  }
+}

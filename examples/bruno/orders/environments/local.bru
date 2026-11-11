@@ -1,0 +1,23 @@
+color: #008899
+
+vars {
+  baseUrl: http://127.0.0.1:3001
+  @number
+  orderId: 1
+  @number
+  quantity: 2
+  @boolean
+  dryRun: false
+  @object
+  metadata: '''
+    {"tag":"local","labels":["bruno","freeman"]}
+  '''
+  ~unused: {{missing}}
+}
+
+vars:secret [
+  @description('Local API credential; see the example instructions')
+  token,
+  @number
+  ~unusedPin
+]

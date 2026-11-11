@@ -1,0 +1,19 @@
+meta {
+  name: Unauthorized order
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/orders/{{orderId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  test('Expected status', () => { expect(res.getStatus()).to.equal(401); });
+}
