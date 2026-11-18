@@ -81,3 +81,5 @@ bun run test:integration
 Unit tests cover collection preservation, variable/auth resolution, bindings, checks, workflow isolation, and failure behavior. Rust integration tests use a real local HTTP server. The integration command executes both order workflows and a negative auth check against the demo API over HTTP. Browser tests use the installed Google Chrome and simulate native IPC to exercise the frontend's creation, editing, execution, export, and cancellation flows. No browser download is required when Chrome is installed.
 
 The browser suite starts its own Vite server on port 5178. The desktop app can be built with `bun run tauri build`.
+
+GitHub Actions runs these checks on pushes and pull requests; the workflow can also be started manually from the Actions tab.
